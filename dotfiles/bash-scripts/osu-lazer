@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+APPIMAGE="/home/raikashah/Raikashah/games/osu/osu.AppImage"
+
+exec gamemoderun env \
+  __EGL_VENDOR_LIBRARY_FILENAMES=/run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json \
+  SDL_VIDEODRIVER=wayland \
+  SDL_VIDEO_DOUBLE_BUFFER=1 \
+  OSU_TEMP_TESTING_BASS_CONFIG_DEV_PERIOD=-128 \
+  "$APPIMAGE" "$@"
