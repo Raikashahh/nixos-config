@@ -70,6 +70,18 @@ programs.nix-ld = {
       expat
       libffi
       sqlite
+      libevent
+      nspr
+      nss
+      lcms2
+      libpciaccess
+      libxslt
+      pciutils
+      libxml2_13
+      libxcb-wm
+      libxcb-image
+      libxcb-keysyms
+      libxcb-render-util
  ]);
  };
 }

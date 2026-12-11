@@ -31,7 +31,6 @@ environment.systemPackages = with pkgs;
  wineWow64Packages.stable
  winetricks
  protontricks
- teamspeak6-client
  vulkan-tools
 ];
 programs.gamescope = {
