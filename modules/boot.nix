@@ -2,7 +2,10 @@
 
   {
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.loader.limine.enable = true;
+  boot.loader.limine =  {
+  enable = true;
+  secureBoot.enable = true;
+  };
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelModules = [ "ntsync" ];
   boot.kernel.sysctl = {

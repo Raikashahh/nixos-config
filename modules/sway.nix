@@ -66,6 +66,15 @@ systemd = {
       };
   };
 };
+# gpu screen recorder
+  programs.gpu-screen-recorder = {
+    enable = true;
+    ui.enable = true; # For overlay
+  };
+
+  environment.systemPackages = with pkgs; [ 
+    gpu-screen-recorder-gtk # For 'deprecated' GTK interface
+  ];
 programs.sway.extraPackages = with pkgs; [
     adwaita-icon-theme # mouse cursor and icons
     gnome-themes-extra # dark adwaita theme

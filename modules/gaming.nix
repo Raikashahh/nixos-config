@@ -32,6 +32,7 @@ environment.systemPackages = with pkgs;
  winetricks
  protontricks
  vulkan-tools
+ discord
 ];
 programs.gamescope = {
 enable = true;
@@ -42,6 +43,18 @@ programs.steam = {
   proton-ge-bin
   ];
 };
+programs.obs-studio = {
+  enable = true;
+  package = (
+    pkgs.obs-studio.override {
+  cudaSupport = true;
+      }
+    );
+  enableVirtualCamera = true;
+  plugins = with pkgs.obs-studio-plugins; [
+  droidcam-obs
+    ];
+  };
 programs.gamemode = {
   enable = true;
   settings = {

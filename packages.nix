@@ -14,7 +14,6 @@
   vazirmatn
   localsend
   _7zz
-  obs-studio
   libsForQt5.qt5ct
   kdePackages.qt6ct
   nwg-look
@@ -38,8 +37,10 @@
   wl-gammactl
   libXrender
   libinput
+  qpwgraph
   spotify
-  ];
+  sbctl
+ ];
   ##-NixOS-Managed Programs-
   programs.firefox.enable = true;
   programs.zsh.enable = true;
@@ -55,8 +56,7 @@
    enable = true;
    defaultEditor = true;
 };
-
-  }
+ }
 
 
 
