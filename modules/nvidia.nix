@@ -1,4 +1,4 @@
-{ libs,pkgs,config, ... }:
+{config, ... }:
 {
 
 hardware.graphics.enable = true;

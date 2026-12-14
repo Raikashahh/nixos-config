@@ -3,7 +3,6 @@
 {
   programs.waybar = {
     enable = true;
-    package = pkgs.waybar;
 
     settings = {
       mainBar = {
@@ -130,7 +129,7 @@
       }
 
       #wireplumber,
-      #wireplumber\.microphone,
+      #wireplumber.microphone,
       #tray,
       #custom-power {
         margin: 6px 4px;
@@ -141,12 +140,12 @@
       }
 
       #wireplumber:hover,
-      #wireplumber\.microphone:hover,
+      #wireplumber.microphone:hover,
       #custom-power:hover {
         background: #45475a;
       }
 
-      #wireplumber\.microphone.muted {
+      #wireplumber.microphone.muted {
         color: #fab387;
       }
 

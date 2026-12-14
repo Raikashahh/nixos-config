@@ -12,5 +12,6 @@
     ./mako.nix
     ./waybar.nix
     ./git.nix
+    ./nvim.nix
   ];
 }

@@ -1,4 +1,4 @@
-{config,pkgs, ... }:
+{pkgs, ... }:
  {
  #Sway
   programs.sway = {
@@ -45,8 +45,6 @@ xdg.portal = {
         max_fps = 60;
         chooser_type = "dmenu";
         chooser_cmd = "${pkgs.rofi}/bin/rofi -dmenu -p \"share> \"";
-        exec_before = "${pkgs.swaynotificationcenter}/bin/swaync-client -dnd-on";
-        exec_after = "${pkgs.swaynotificationcenter}/bin/swaync-client -dnd-off";
       };
     };
   };

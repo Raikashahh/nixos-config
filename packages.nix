@@ -11,7 +11,6 @@
   cliphist
   ntfs3g
   wlroots
-  vazirmatn
   localsend
   _7zz
   libsForQt5.qt5ct
@@ -26,7 +25,6 @@
   poppler
   resvg
   imagemagick
-  luaPackages.fzf-lua
   grim
   slurp
   gtk3
@@ -52,10 +50,6 @@
   services.tumbler.enable = true;
   hardware.opentabletdriver.enable = true;
   # ── Applications Requiring Configuration ──
- programs.neovim = {
-   enable = true;
-   defaultEditor = true;
-};
  }
 
 

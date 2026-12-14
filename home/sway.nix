@@ -1,4 +1,4 @@
-{config,lib,pkgs, ... }: let 
+{config,lib, ... }: let 
 mod="Mod4";
 in
 { 
@@ -62,7 +62,7 @@ in
         "${mod}+Shift+minus" = "move scratchpad";
         "${mod}+minus" = "scratchpad show";
         "${mod}+r" = "mode resize";
-	"${mod}+n" = "exec makoctl history | rofi -dmenu -display-columns";
+	"${mod}+n" = "exec makoctl history | rofi -dmenu";
        
         }
         ];
@@ -82,7 +82,7 @@ in
       {command="wl-paste --type image --watch cliphist store";}
      ];
     bars = [
-     {command = "swaybar_command waybar";}
+     {command = "waybar";}
 ];
 
       output = {

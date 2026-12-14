@@ -1,0 +1,213 @@
+{config,inputs,...}:
+{
+imports = [
+  inputs.nixvim.homeModules.nixvim
+];
+  programs.nixvim = {
+    enable = true;
+    defaultEditor = true;
+    clipboard = {
+      providers.wl-copy.enable = true;
+      register = "unnamedplus";
+      };
+
+    colorschemes.catppuccin.enable = true;
+
+    globals.mapleader = " ";
+
+    opts = {
+       number = true;
+       relativenumber = true;
+     };
+
+    diagnostic.settings = {
+      virtual_text = true;
+      severity_sort = true;
+    };
+
+    keymaps = map (m: {
+      inherit (m) mode key action;
+      options = { inherit (m) desc; silent = true; };
+    }) [
+      # Find
+      { mode = "n"; key = "<leader>ff"; action = "<cmd>FzfLua files<cr>"; desc = "Find files"; }
+      { mode = "n"; key = "<leader>fg"; action = "<cmd>FzfLua live_grep<cr>"; desc = "Live grep"; }
+      { mode = "n"; key = "<leader>fo"; action = "<cmd>FzfLua oldfiles<cr>"; desc = "Recent files"; }
+      { mode = "n"; key = "<leader>fh"; action = "<cmd>FzfLua helptags<cr>"; desc = "Help tags"; }
+      { mode = "n"; key = "<leader>fk"; action = "<cmd>FzfLua keymaps<cr>"; desc = "Keymaps"; }
+      { mode = "n"; key = "<leader>fd"; action = "<cmd>FzfLua lsp_definitions<cr>"; desc = "LSP definitions"; }
+      { mode = "n"; key = "<leader>fr"; action = "<cmd>FzfLua lsp_references<cr>"; desc = "LSP references"; }
+      { mode = "n"; key = "<leader>fs"; action = "<cmd>FzfLua lsp_document_symbols<cr>"; desc = "Document symbols"; }
+      { mode = "n"; key = "<leader>fS"; action = "<cmd>FzfLua lsp_workspace_symbols<cr>"; desc = "Workspace symbols"; }
+
+      # Git
+      { mode = "n"; key = "<leader>gs"; action = "<cmd>Gitsigns stage_hunk<cr>"; desc = "Stage hunk"; }
+      { mode = "v"; key = "<leader>gs"; action = ":Gitsigns stage_hunk<cr>"; desc = "Stage selection"; }
+      { mode = "n"; key = "<leader>gr"; action = "<cmd>Gitsigns reset_hunk<cr>"; desc = "Reset hunk"; }
+      { mode = "v"; key = "<leader>gr"; action = ":Gitsigns reset_hunk<cr>"; desc = "Reset selection"; }
+      { mode = "n"; key = "<leader>gp"; action = "<cmd>Gitsigns preview_hunk<cr>"; desc = "Preview hunk"; }
+      { mode = "n"; key = "<leader>gb"; action = "<cmd>Gitsigns blame_line<cr>"; desc = "Blame line"; }
+      { mode = "n"; key = "<leader>gd"; action = "<cmd>Gitsigns diffthis<cr>"; desc = "Diff this"; }
+
+      # Code
+      { mode = [ "n" "v" ]; key = "<leader>ca"; action.__raw = ''function() vim.lsp.buf.code_action() end''; desc = "Code action"; }
+      { mode = "n"; key = "<leader>cr"; action.__raw = ''function() vim.lsp.buf.rename() end''; desc = "Rename symbol"; }
+      { mode = [ "n" "v" ]; key = "<leader>cf"; action.__raw = ''function() require("conform").format({ async = true, lsp_format = "fallback" }) end''; desc = "Format buffer/selection"; }
+
+      # Refactor / search and replace
+      { mode = "n"; key = "<leader>rr"; action = "<cmd>GrugFar<cr>"; desc = "Search and replace"; }
+      { mode = "v"; key = "<leader>rw"; action = ":GrugFarWithin<cr>"; desc = "Replace in selection"; }
+
+      # Diagnostics
+      { mode = "n"; key = "<leader>xx"; action = "<cmd>FzfLua diagnostics_workspace<cr>"; desc = "Workspace diagnostics"; }
+      { mode = "n"; key = "<leader>xb"; action = "<cmd>FzfLua diagnostics_document<cr>"; desc = "Buffer diagnostics"; }
+      { mode = "n"; key = "<leader>xl"; action.__raw = ''function() vim.diagnostic.setloclist({ open = true }) end''; desc = "Location list"; }
+      { mode = "n"; key = "<leader>xq"; action.__raw = ''function() vim.diagnostic.setqflist({ open = true }) end''; desc = "Quickfix list"; }
+
+      # Buffers
+      { mode = "n"; key = "<leader>bb"; action = "<cmd>FzfLua buffers<cr>"; desc = "Buffers"; }
+      { mode = "n"; key = "<leader>bd"; action.__raw = ''function() require("snacks").bufdelete() end''; desc = "Delete buffer"; }
+
+      # Windows
+      { mode = "n"; key = "<leader>ws"; action = "<cmd>split<cr>"; desc = "Split window"; }
+      { mode = "n"; key = "<leader>wv"; action = "<cmd>vsplit<cr>"; desc = "Split window vertically"; }
+      { mode = "n"; key = "<leader>wd"; action = "<cmd>close<cr>"; desc = "Close window"; }
+      { mode = "n"; key = "<leader>ww"; action = "<cmd>wincmd w<cr>"; desc = "Other window"; }
+
+      # Terminal / Todo
+      { mode = "n"; key = "<leader>tt"; action.__raw = ''function() require("snacks").terminal.toggle() end''; desc = "Toggle terminal"; }
+      { mode = "n"; key = "<leader>tf"; action = "<cmd>TodoFzfLua<cr>"; desc = "Todo comments"; }
+
+      # OpenCode
+      { mode = [ "n" "x" ]; key = "<leader>oa"; action.__raw = ''function() require("opencode").ask("@this: ") end''; desc = "Ask OpenCode"; }
+      { mode = [ "n" "x" ]; key = "<leader>os"; action.__raw = ''function() require("opencode").select() end''; desc = "Select OpenCode"; }
+
+      # Explorer
+      { mode = "n"; key = "<leader>e"; action.__raw = ''function() require("snacks").explorer() end''; desc = "File explorer"; }
+    ];
+
+    plugins= {
+    lualine = {
+    enable = true;
+    settings.sections.lualine_x = [ "lsp_status" "encoding" "fileformat" "filetype" ];
+    };
+    
+    treesitter = {
+      enable = true;
+      highlight.enable = true;
+      indent.enable = true;
+     grammarPackages = with config.programs.nixvim.plugins.treesitter.package.builtGrammars; [
+  bash go json nix python rust toml yaml
+];
+     };
+
+     lsp = {
+     enable = true;
+
+     servers = {
+      rust_analyzer = {
+      enable = true;
+      package = null;
+      cmd = [ "rust-analyzer" ];
+      installCargo = false;
+      installRustc = false;
+      };
+      pyright.enable = true;
+      gopls.enable = true;
+      nixd.enable = true;
+      };
+       };
+
+     conform-nvim = {
+     enable = true;
+
+     settings = {
+     formatters_by_ft = {
+     rust = ["rustfmt"];
+     python = ["ruff_format"];
+     go = ["gofmt"];
+     nix = ["nixfmt"];
+
+     };
+     format_on_save = {
+     timeout_ms = 500;
+     lsp_format = "fallback";
+     };
+     };
+     };
+     
+     blink-cmp = {
+     enable = true;
+     };
+     flash = {
+     enable = true;
+     };
+     snacks = {
+     enable = true;
+     settings = {
+     input = {
+     enabled = true;
+     };
+     };
+     };
+     which-key = {
+     enable = true;
+     settings = {
+     delay = 300;
+     triggers = [
+     { 
+     __unkeyed-1 = "<leader>";
+     mode = ["n" "v"];
+     }
+     ];
+     spec = [
+     { __unkeyed-1 = "<leader>f"; group = "Find"; }
+     { __unkeyed-1 = "<leader>g"; group = "Git"; }
+     { __unkeyed-1 = "<leader>c"; group = "Code"; }
+     { __unkeyed-1 = "<leader>r"; group = "Refactor / Replace"; }
+     { __unkeyed-1 = "<leader>x"; group = "Diagnostics"; }
+     { __unkeyed-1 = "<leader>b"; group = "Buffers"; }
+     { __unkeyed-1 = "<leader>w"; group = "Windows"; }
+     { __unkeyed-1 = "<leader>t"; group = "Terminal / Todo"; }
+     { __unkeyed-1 = "<leader>o"; group = "OpenCode"; }
+     ];
+     };
+     };
+     todo-comments = {
+     enable = true;
+     };
+     mini-pairs = {
+     enable = true;
+     };
+     grug-far = {
+     enable = true;
+     };
+     lint = {
+     enable = true;
+
+     lintersByFt = {
+     nix = ["statix"];
+     python = ["ruff"];
+     };
+     };
+     mini-icons = {
+     enable = true;
+     };
+     fzf-lua = {
+     enable = true;
+     };
+     gitsigns = {
+     enable = true;
+     };
+     opencode = {
+     enable = true;
+     };
+     fidget = {
+     enable = true;
+     };
+
+};
+
+  };
+   
+}

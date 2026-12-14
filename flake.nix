@@ -3,7 +3,11 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    home-manager.url = "github:nix-community/home-manager";
+    home-manager = {
+    url = "github:nix-community/home-manager";
+    inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixvim.url = "github:nix-community/nixvim";
   };
 
   outputs = inputs@{ nixpkgs, home-manager, ... }: {
@@ -13,12 +17,14 @@
           ./configuration.nix
           home-manager.nixosModules.home-manager
 	   {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit inputs; };
-            home-manager.users.raikashah = ./home.nix;
-            home-manager.backupFileExtension = "backup";
-          }
+	    home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            extraSpecialArgs = { inherit inputs; };
+            users.raikashah = ./home.nix;
+            backupFileExtension = "backup";
+           };
+	  }
         ];
       };
     };

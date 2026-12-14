@@ -1,9 +1,8 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 
 {
   programs.rofi = {
     enable = true;
-    package = pkgs.rofi;
 
     settings = {
       modi = "drun,run,filebrowser,window";

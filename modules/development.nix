@@ -17,11 +17,11 @@
     nodejs
 
     nixd
-    nil
     nixfmt
     statix
     lua-language-server
     gopls
+    ruff
 
     opencode
     codex

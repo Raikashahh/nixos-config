@@ -1,14 +1,11 @@
 {pkgs, ...}:
  {
  home.packages = with pkgs; [
-    fastfetch
     ripgrep
     fd
     fzf
-    git
     curl
     wget
-    btop
     unzip
     zip
     tmux
