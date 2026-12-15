@@ -10,7 +10,6 @@
     zip
     tmux
     jq
-    lazygit
     luarocks
     uv
     github-cli

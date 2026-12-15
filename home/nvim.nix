@@ -18,11 +18,30 @@ imports = [
     opts = {
        number = true;
        relativenumber = true;
+       autowrite = true;
+       cursorline = true;
+       ignorecase = true;
+       list = true;
+       confirm = true;
+       completeopt = "menu,menuone,noselect";
+       expandtab = true;
+       termguicolors = true;
+       mouse = "a";
+       smartcase = true;
+       linebreak = true;
+       undofile = true;
+       undolevels = 2000;
+       wrap = false;
+       updatetime = 300;
+       smoothscroll = true;
+       tabstop = 4;
+       shiftwidth = 4;
      };
 
     diagnostic.settings = {
       virtual_text = true;
       severity_sort = true;
+      update_in_insert = false;
     };
 
     keymaps = map (m: {
@@ -77,12 +96,8 @@ imports = [
       # Terminal / Todo
       { mode = "n"; key = "<leader>tt"; action.__raw = ''function() require("snacks").terminal.toggle() end''; desc = "Toggle terminal"; }
       { mode = "n"; key = "<leader>tf"; action = "<cmd>TodoFzfLua<cr>"; desc = "Todo comments"; }
-
-      # OpenCode
-      { mode = [ "n" "x" ]; key = "<leader>oa"; action.__raw = ''function() require("opencode").ask("@this: ") end''; desc = "Ask OpenCode"; }
-      { mode = [ "n" "x" ]; key = "<leader>os"; action.__raw = ''function() require("opencode").select() end''; desc = "Select OpenCode"; }
-
-      # Explorer
+     
+     # Explorer
       { mode = "n"; key = "<leader>e"; action.__raw = ''function() require("snacks").explorer() end''; desc = "File explorer"; }
     ];
 
@@ -108,13 +123,21 @@ imports = [
       rust_analyzer = {
       enable = true;
       package = null;
-      cmd = [ "rust-analyzer" ];
       installCargo = false;
       installRustc = false;
       };
-      pyright.enable = true;
-      gopls.enable = true;
-      nixd.enable = true;
+      ruff = {
+      enable = true;
+      package = null;
+      };
+      gopls = {
+      enable = true;
+      package = null;
+      };
+      nixd = {
+      enable = true;
+      package = null;
+      };
       };
        };
 
@@ -130,17 +153,10 @@ imports = [
 
      };
      format_on_save = {
-     timeout_ms = 500;
+     timeout_ms = 2000;
      lsp_format = "fallback";
      };
      };
-     };
-     
-     blink-cmp = {
-     enable = true;
-     };
-     flash = {
-     enable = true;
      };
      snacks = {
      enable = true;
@@ -169,45 +185,27 @@ imports = [
      { __unkeyed-1 = "<leader>b"; group = "Buffers"; }
      { __unkeyed-1 = "<leader>w"; group = "Windows"; }
      { __unkeyed-1 = "<leader>t"; group = "Terminal / Todo"; }
-     { __unkeyed-1 = "<leader>o"; group = "OpenCode"; }
      ];
      };
-     };
-     todo-comments = {
-     enable = true;
-     };
-     mini-pairs = {
-     enable = true;
-     };
-     grug-far = {
-     enable = true;
      };
      lint = {
      enable = true;
 
      lintersByFt = {
      nix = ["statix"];
-     python = ["ruff"];
      };
      };
-     mini-icons = {
-     enable = true;
-     };
-     fzf-lua = {
-     enable = true;
-     };
-     gitsigns = {
-     enable = true;
-     };
-     opencode = {
-     enable = true;
-     };
-     fidget = {
-     enable = true;
-     };
+     mini-icons.enable = true;
+     fzf-lua.enable = true;
+     gitsigns.enable = true;
+     fidget.enable = true;
+     blink-cmp.enable = true;
+     flash.enable = true;
+     todo-comments.enable = true;
+     mini-pairs.enable = true;
+     grug-far.enable = true;
 
 };
-
   };
    
 }
