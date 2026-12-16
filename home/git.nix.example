@@ -1,16 +1,17 @@
-{ { ... }:
+{ ... }:
 {
   programs = {
     git = {
       enable = true;
-      config = {
+      settings = {
         init = {
           defaultBranch = "main";
         };
-      };
-      settings.user = {
-        name = "Raikashah";
-        email = "";
+
+        user = {
+          name = "Raikashah";
+          email = "";
+        };
       };
     };
     gh = {
