@@ -416,16 +416,34 @@
           nix = [ "statix" ];
         };
       };
+      blink-cmp = {
+        enable = true;
+        settings = {
+          keymap = {
+            preset = "enter";
+            "<C-y>" = [ "select_and_accept" ];
+            "<Tab>" = [
+              "snippet_forward"
+              "select_next"
+              "fallback"
+            ];
+            "<S-Tab>" = [
+              "snippet_backward"
+              "select_prev"
+              "fallback"
+            ];
+          };
+        };
+      };
+
       mini-icons.enable = true;
       fzf-lua.enable = true;
       gitsigns.enable = true;
       fidget.enable = true;
-      blink-cmp.enable = true;
       flash.enable = true;
       todo-comments.enable = true;
       mini-pairs.enable = true;
       grug-far.enable = true;
-
     };
   };
 
