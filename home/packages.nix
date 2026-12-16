@@ -1,6 +1,6 @@
-{pkgs, ...}:
- {
- home.packages = with pkgs; [
+{ pkgs, ... }:
+{
+  home.packages = with pkgs; [
     ripgrep
     fd
     fzf
@@ -17,4 +17,4 @@
     unrar
     file
   ];
-  }
+}

@@ -1,57 +1,54 @@
-{ pkgs, ...}:
+{ pkgs, ... }:
 
-{ 
-  environment.systemPackages = with pkgs;
-  [
+{
+  environment.systemPackages = with pkgs; [
 
-
-  vim
-  xdg-user-dirs
-  wl-clipboard
-  cliphist
-  ntfs3g
-  wlroots
-  localsend
-  _7zz
-  libsForQt5.qt5ct
-  kdePackages.qt6ct
-  nwg-look
-  libsForQt5.qtstyleplugin-kvantum
-  qt6Packages.qtstyleplugin-kvantum
-  tokyonight-gtk-theme
-  seahorse
-  libsecret
-  ffmpeg
-  poppler
-  resvg
-  imagemagick
-  grim
-  slurp
-  gtk3
-  libxcursor
-  dnsmasq
-  wireguard-tools
-  trash-cli
-  wl-gammactl
-  libXrender
-  libinput
-  qpwgraph
-  spotify
-  sbctl
- ];
+    vim
+    xdg-user-dirs
+    wl-clipboard
+    cliphist
+    ntfs3g
+    wlroots
+    localsend
+    _7zz
+    libsForQt5.qt5ct
+    kdePackages.qt6ct
+    nwg-look
+    libsForQt5.qtstyleplugin-kvantum
+    qt6Packages.qtstyleplugin-kvantum
+    tokyonight-gtk-theme
+    bibata-cursors
+    seahorse
+    libsecret
+    ffmpeg
+    poppler
+    resvg
+    imagemagick
+    grim
+    slurp
+    gtk3
+    libxcursor
+    wireguard-tools
+    trash-cli
+    wl-gammactl
+    libXrender
+    qpwgraph
+    spotify
+    sbctl
+  ];
   ##-NixOS-Managed Programs-
-  programs.firefox.enable = true;
-  programs.zsh.enable = true;
+  programs = {
+    firefox.enable = true;
+    zsh.enable = true;
+    virt-manager.enable = true;
+    thunar.enable = true;
+    xfconf.enable = true;
+  };
+  services = {
+    gvfs.enable = true;
+    tumbler.enable = true;
+  };
   virtualisation.libvirtd.enable = true;
-  programs.virt-manager.enable = true;
-  programs.thunar.enable = true;
-  programs.xfconf.enable = true;
-  services.gvfs.enable = true; 
-  services.tumbler.enable = true;
   hardware.opentabletdriver.enable = true;
   # ── Applications Requiring Configuration ──
- }
-
-
-
-
+}

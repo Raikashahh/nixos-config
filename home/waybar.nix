@@ -11,9 +11,18 @@
         height = 48;
         spacing = 8;
 
-        modules-left = [ "sway/workspaces" "sway/window" "sway/mode" ];
+        modules-left = [
+          "sway/workspaces"
+          "sway/window"
+          "sway/mode"
+        ];
         modules-center = [ "clock" ];
-        modules-right = [ "wireplumber" "wireplumber#microphone" "tray" "custom/power" ];
+        modules-right = [
+          "wireplumber"
+          "wireplumber#microphone"
+          "tray"
+          "custom/power"
+        ];
 
         "sway/window" = {
           format = "{title}";
@@ -26,35 +35,38 @@
           all-outputs = true;
           format = "{name}";
           persistent-workspaces = {
-            "1" = [];
-            "2" = [];
-            "3" = [];
-            "4" = [];
-            "5" = [];
+            "1" = [ ];
+            "2" = [ ];
+            "3" = [ ];
+            "4" = [ ];
+            "5" = [ ];
           };
         };
 
         "sway/mode" = {
           format = ''<span style="italic">{}</span>'';
         };
-        
-         "wireplumber" = {
-           format = "{icon} {volume}%";
-           format-muted = "󰝟 muted";
-           format-icons = [ "" "" "" ];
-           };
 
-           "wireplumber#microphone" = {
-             node-type = "Audio/Source";
-             format = " {volume}%";
-             format-muted = " muted";
-            };
+        "wireplumber" = {
+          format = "{icon} {volume}%";
+          format-muted = "󰝟 muted";
+          format-icons = [
+            ""
+            ""
+            ""
+          ];
+        };
+
+        "wireplumber#microphone" = {
+          node-type = "Audio/Source";
+          format = " {volume}%";
+          format-muted = " muted";
+        };
         clock = {
-         format = "{:%I:%M %p}";
-         format-alt = "{:%Y-%m-%d %I:%M %p}";
-         tooltip-format = "{:%Y-%m-%d %I:%M %p}";
-         };
-
+          format = "{:%I:%M %p}";
+          format-alt = "{:%Y-%m-%d %I:%M %p}";
+          tooltip-format = "{:%Y-%m-%d %I:%M %p}";
+        };
 
         tray = {
           icon-size = 18;

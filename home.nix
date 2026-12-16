@@ -1,14 +1,13 @@
 { ... }:
- 
- {
- imports = [
-./home
- ];
 
- home.username = "raikashah";
- home.homeDirectory = "/home/raikashah";
- home.stateVersion = "26.05";
- 
- 
- 
-  }
+{
+  imports = [
+    ./home
+  ];
+
+  home = {
+    username = "raikashah";
+    homeDirectory = "/home/raikashah";
+    stateVersion = "26.05";
+  };
+}

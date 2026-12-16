@@ -9,8 +9,7 @@
       force_tty = false;
       disable_presets = "Off";
 
-      presets =
-        "cpu:1:default,proc:0:default cpu:0:default,mem:0:default,net:0:default cpu:0:block,net:0:tty";
+      presets = "cpu:1:default,proc:0:default cpu:0:default,mem:0:default,net:0:default cpu:0:block,net:0:tty";
 
       vim_keys = true;
       disable_mouse = false;
@@ -92,7 +91,7 @@
       show_battery_watts = true;
 
       log_level = "WARNING";
-      save_config_on_exit = true;
+      save_config_on_exit = false;
 
       nvml_measure_pcie_speeds = true;
       rsmi_measure_pcie_speeds = true;

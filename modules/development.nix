@@ -25,7 +25,7 @@
 
     opencode
     codex
-    
+
     lazygit
   ];
 }
