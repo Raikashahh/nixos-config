@@ -49,6 +49,5 @@
     tumbler.enable = true;
   };
   virtualisation.libvirtd.enable = true;
-  hardware.opentabletdriver.enable = true;
   # ── Applications Requiring Configuration ──
 }

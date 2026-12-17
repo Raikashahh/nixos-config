@@ -1,4 +1,4 @@
-{ ... }:
+{ { ... }:
 {
   programs = {
     git = {
@@ -7,11 +7,10 @@
         init = {
           defaultBranch = "main";
         };
-
-        user = {
-          name = "Raikashah";
-          email = "";
-        };
+      };
+      user = {
+        name = "Raikashah";
+        email = "";
       };
     };
     gh = {
