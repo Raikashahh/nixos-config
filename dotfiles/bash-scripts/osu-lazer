@@ -7,5 +7,5 @@ exec gamemoderun env \
   SDL_VIDEODRIVER=wayland \
   SDL_VIDEO_DOUBLE_BUFFER=1 \
   OSU_TEMP_TESTING_BASS_CONFIG_DEV_PERIOD=-128 \
-  OSU_SDL3=0 \
+  OSU_SDL3=1 \
   "$APPIMAGE" "$@"
