@@ -30,6 +30,7 @@
       "wheel"
       "gamemode"
       "libvirtd"
+      "dialout"
     ];
     shell = pkgs.zsh;
     packages = with pkgs; [
