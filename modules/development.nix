@@ -12,7 +12,7 @@
     gcc
     gnumake
     pkg-config
-    arduino-ide
+    arduino-cli
 
     lua
     nodejs
@@ -23,6 +23,7 @@
     lua-language-server
     gopls
     ruff
+    arduino-language-server
 
     opencode
     codex

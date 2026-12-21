@@ -1,4 +1,9 @@
-{ config, inputs, ... }:
+{
+  pkgs,
+  config,
+  inputs,
+  ...
+}:
 {
   imports = [
     inputs.nixvim.homeModules.nixvim
@@ -325,6 +330,27 @@
             enable = true;
             package = null;
           };
+          arduino_language_server = {
+            enable = true;
+            package = null;
+            cmd = [
+              "${pkgs.arduino-language-server}/bin/arduino-language-server"
+              "-cli"
+              "${pkgs.arduino-cli}/bin/arduino-cli"
+              "-clangd"
+              "${pkgs.clang-tools}/bin/clangd"
+              "-cli-config"
+              "/home/raikashah/.arduino15/arduino-cli.yaml"
+              "-fqbn"
+              "arduino:avr:uno"
+            ];
+            extraOptions.before_init = config.lib.nixvim.mkRaw ''
+              function(params)
+                params.capabilities.textDocument.semanticTokens = vim.NIL
+                params.capabilities.workspace.semanticTokens = vim.NIL
+              end
+            '';
+          };
           ruff = {
             enable = true;
             package = null;
@@ -450,6 +476,7 @@
       mini-pairs.enable = true;
       grug-far.enable = true;
     };
+
   };
 
 }
