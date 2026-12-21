@@ -301,6 +301,7 @@
         grammarPackages = with config.programs.nixvim.plugins.treesitter.package.builtGrammars; [
           bash
           go
+          cpp
           json
           nix
           python
@@ -319,6 +320,10 @@
             package = null;
             installCargo = false;
             installRustc = false;
+          };
+          clangd = {
+            enable = true;
+            package = null;
           };
           ruff = {
             enable = true;

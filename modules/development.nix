@@ -12,6 +12,7 @@
     gcc
     gnumake
     pkg-config
+    arduino-ide
 
     lua
     nodejs
