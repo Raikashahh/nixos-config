@@ -23,7 +23,6 @@
     lua-language-server
     gopls
     ruff
-    arduino-language-server
 
     opencode
     codex
