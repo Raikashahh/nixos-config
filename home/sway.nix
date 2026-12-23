@@ -93,7 +93,7 @@ in
 
       output = {
         "*" = {
-          bg = "${config.home.homeDirectory}/Pictures/Wallpaper/956929.png fill";
+          bg = "${config.home.homeDirectory}/Pictures/Wallpaper/wallpaper.jpg fill";
           max_render_time = "off";
         };
         "DP-3" = {
