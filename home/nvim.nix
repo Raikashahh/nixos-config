@@ -296,6 +296,10 @@
           "fileformat"
           "filetype"
         ];
+        settings.sections.lualine_c = [
+          "filename"
+          "navic"
+        ];
       };
 
       treesitter = {
@@ -306,6 +310,7 @@
           bash
           go
           cpp
+          c
           json
           nix
           python
@@ -420,13 +425,6 @@
           ];
         };
       };
-      lint = {
-        enable = true;
-
-        lintersByFt = {
-          nix = [ "statix" ];
-        };
-      };
       blink-cmp = {
         enable = true;
         settings = {
@@ -446,6 +444,16 @@
           };
         };
       };
+      navic = {
+        enable = true;
+
+        settings = {
+          lsp.auto_attach = true;
+          depth_limit = 3;
+          separator = " › ";
+          highlight = true;
+        };
+      };
 
       mini-icons.enable = true;
       fzf-lua.enable = true;
@@ -455,6 +463,7 @@
       todo-comments.enable = true;
       mini-pairs.enable = true;
       grug-far.enable = true;
+
     };
 
   };

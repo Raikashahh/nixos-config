@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 {
   programs = {
     appimage = {
@@ -17,7 +17,6 @@
           pkgs.libxi
           pkgs.lttng-ust
           pkgs.SDL2
-
         ];
       };
     };

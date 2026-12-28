@@ -18,6 +18,7 @@
     nodejs
 
     nixd
+    nil
     nixfmt
     statix
     lua-language-server
