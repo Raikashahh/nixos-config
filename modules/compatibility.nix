@@ -59,7 +59,6 @@
           libSM
           wayland
           libxkbcommon
-          libGL
           alsa-lib
           gtk3
           gtk4
