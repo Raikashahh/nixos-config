@@ -50,10 +50,10 @@
 
     keymaps =
       map
-        (m: {
-          inherit (m) mode key action;
+        (keymap: {
+          inherit (keymap) mode key action;
           options = {
-            inherit (m) desc;
+            inherit (keymap) desc;
             silent = true;
           };
         })
