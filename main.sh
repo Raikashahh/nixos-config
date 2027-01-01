@@ -4,7 +4,7 @@ set -euo pipefail
 
 xdg-user-dirs-update
 mkdir -p "$HOME"/{Pictures/ScreenShots,.local/bin,.local/share/applications,"$USER"}
-cp ./dotfiles/bash-scripts/* .local/bin
+cp ./dotfiles/bash-scripts/* ~/.local/bin
 chmod +x "$HOME/.local/bin/"*
 
 
